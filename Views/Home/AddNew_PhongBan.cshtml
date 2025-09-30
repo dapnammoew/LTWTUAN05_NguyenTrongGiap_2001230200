@@ -1,0 +1,21 @@
+﻿@{
+    ViewBag.Title = "Them moi phong ban";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>AddNew_PhongBan</h2>
+
+<div>
+    <form method="POST" action="/Home/AddNew_PhongBan">
+        <input type="text" name="Id" placeholder="Nhap ma phong" />
+        <input type="text" name="Name" placeholder="Nhap ten phong" />
+        <button type="submit">Dong y</button>
+    </form>
+</div>
+
+@{
+    if (ViewBag.Message != null)
+    {
+        <div>@ViewBag.Message</div>
+    }
+}

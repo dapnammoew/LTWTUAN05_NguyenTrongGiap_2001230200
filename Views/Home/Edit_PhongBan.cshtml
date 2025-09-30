@@ -1,0 +1,21 @@
+﻿@model Bai1.Models.Department
+@{
+    ViewBag.Title = "Edit_PhongBan";
+}
+
+<h2>Edit_PhongBan</h2>
+
+<div>
+    <form method="POST" action="/Home/Edit_PhongBan">
+        <input type="text" name="Id" value="@Model.MaPg" placeholder="Nhap ma phong" readonly/>
+        <input type="text" name="Name" value="@Model.TenPhong" placeholder="Nhap ten phong" />
+        <button type="submit">Dong y</button>
+    </form>
+</div>
+
+@{
+    if (ViewBag.Message != null)
+    {
+        <div>@ViewBag.Message</div>
+    }
+}

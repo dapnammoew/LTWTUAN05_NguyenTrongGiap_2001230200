@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Bai1.Models.Employee>
+@{
+    ViewBag.Title = "HienThiNhanVien";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>HienThiNhanVien</h2>
+<p>
+    @Html.ActionLink("them nhan vien", "Create")
+</p>
+<table class="table table-striped border">
+    <thead>
+        <tr>
+            <th>
+               MaNv
+            </th>
+            <th>
+                TenNv
+            </th>
+            <th>
+                Gioi tinh
+            </th>
+            <th>
+                Tinh, Thanh Pho
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaNV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Ten)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GioiTinh)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tinh)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.MaNV })
+                    @Html.ActionLink("Detail", "Detail", new { id = item.MaNV })
+                    @Html.ActionLink("Delete", "Delete", new { id = item.MaNV })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
